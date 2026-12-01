@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -50,32 +51,102 @@ main {
     position: relative;
     width: 65%;
     max-width: 426px;
-    aspect-ratio: 4 / 5;
     margin: 0 auto;
-    background: #090909;
-    border-radius: 20px;
+    background: #000;
     overflow: hidden;
 }
 
 video {
     display: block;
     width: 100%;
-    height: 100%;
     max-height: 70vh;
+    height: auto;
     margin: 0 auto;
     background: #000;
     object-fit: contain;
 }
 
-/* LOADING - tampilan mengikuti contoh */
-.loading-overlay{position:absolute;inset:0;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:5;transition:opacity .35s ease}
-.loading-overlay.hidden{opacity:0;pointer-events:none}
-.spinner-dots{position:relative;width:132px;height:132px;margin-bottom:54px}
-.spinner-dots span{position:absolute;left:50%;top:50%;width:17px;height:17px;margin:-8.5px 0 0 -8.5px;border-radius:50%;background:#999;animation:dotPulse 1.2s linear infinite}
-.spinner-dots span:nth-child(1){transform:rotate(0.0deg) translateY(-62px);animation-delay:-0.0s}\n.spinner-dots span:nth-child(2){transform:rotate(22.5deg) translateY(-62px);animation-delay:-0.075s}\n.spinner-dots span:nth-child(3){transform:rotate(45.0deg) translateY(-62px);animation-delay:-0.15s}\n.spinner-dots span:nth-child(4){transform:rotate(67.5deg) translateY(-62px);animation-delay:-0.22499999999999998s}\n.spinner-dots span:nth-child(5){transform:rotate(90.0deg) translateY(-62px);animation-delay:-0.3s}\n.spinner-dots span:nth-child(6){transform:rotate(112.5deg) translateY(-62px);animation-delay:-0.375s}\n.spinner-dots span:nth-child(7){transform:rotate(135.0deg) translateY(-62px);animation-delay:-0.44999999999999996s}\n.spinner-dots span:nth-child(8){transform:rotate(157.5deg) translateY(-62px);animation-delay:-0.525s}\n.spinner-dots span:nth-child(9){transform:rotate(180.0deg) translateY(-62px);animation-delay:-0.6s}\n.spinner-dots span:nth-child(10){transform:rotate(202.5deg) translateY(-62px);animation-delay:-0.6749999999999999s}\n.spinner-dots span:nth-child(11){transform:rotate(225.0deg) translateY(-62px);animation-delay:-0.75s}\n.spinner-dots span:nth-child(12){transform:rotate(247.5deg) translateY(-62px);animation-delay:-0.825s}\n.spinner-dots span:nth-child(13){transform:rotate(270.0deg) translateY(-62px);animation-delay:-0.8999999999999999s}\n.spinner-dots span:nth-child(14){transform:rotate(292.5deg) translateY(-62px);animation-delay:-0.975s}\n.spinner-dots span:nth-child(15){transform:rotate(315.0deg) translateY(-62px);animation-delay:-1.05s}\n.spinner-dots span:nth-child(16){transform:rotate(337.5deg) translateY(-62px);animation-delay:-1.125s}\n@keyframes dotPulse{0%,100%{opacity:.35}50%{opacity:1}}
-.loading-text{color:#f5f5f5;font-size:31px;font-weight:400;letter-spacing:.5px;line-height:1;margin-bottom:10px}
-.loading-bar{width:182px;height:8px;background:#888;border-radius:20px;overflow:hidden}
-.loading-progress{width:72%;height:100%;background:#f5f5f5;border-radius:20px 0 0 20px}
+/* LOADING SCREEN */
+
+.loading-overlay {
+    position: absolute;
+    inset: 0;
+    background: #000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 5;
+    transition: opacity .4s ease;
+}
+
+.loading-overlay.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.dot-spinner {
+    position: relative;
+    width: 76px;
+    height: 76px;
+    margin-bottom: 34px;
+    animation: spin 1.2s linear infinite;
+}
+
+.dot-spinner span {
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    background: #999;
+    border-radius: 50%;
+    left: 50%;
+    top: 50%;
+    margin: -4.5px;
+}
+
+.dot-spinner span:nth-child(1)  { transform: rotate(0deg) translateY(-34px); }
+.dot-spinner span:nth-child(2)  { transform: rotate(30deg) translateY(-34px); }
+.dot-spinner span:nth-child(3)  { transform: rotate(60deg) translateY(-34px); }
+.dot-spinner span:nth-child(4)  { transform: rotate(90deg) translateY(-34px); }
+.dot-spinner span:nth-child(5)  { transform: rotate(120deg) translateY(-34px); }
+.dot-spinner span:nth-child(6)  { transform: rotate(150deg) translateY(-34px); }
+.dot-spinner span:nth-child(7)  { transform: rotate(180deg) translateY(-34px); }
+.dot-spinner span:nth-child(8)  { transform: rotate(210deg) translateY(-34px); }
+.dot-spinner span:nth-child(9)  { transform: rotate(240deg) translateY(-34px); }
+.dot-spinner span:nth-child(10) { transform: rotate(270deg) translateY(-34px); }
+.dot-spinner span:nth-child(11) { transform: rotate(300deg) translateY(-34px); }
+.dot-spinner span:nth-child(12) { transform: rotate(330deg) translateY(-34px); }
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.loading-text {
+    color: #fff;
+    font-size: 16px;
+    margin-bottom: 4px;
+}
+
+.loading-line {
+    width: 103px;
+    height: 5px;
+    background: #777;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.loading-line-progress {
+    width: 72%;
+    height: 100%;
+    background: #fff;
+    border-radius: 10px;
+    animation: progress 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes progress {
+    from { width: 15%; }
+    to { width: 100%; }
+}
 
 #message {
     margin: 15px auto;
@@ -206,22 +277,27 @@ video {
         <video id="player"
             controls
             playsinline
-            preload="metadata"
-            crossorigin="anonymous">
+            preload="auto">
         </video>
 
-        <!-- LOADING SCREEN -->
+        <!-- LOADING -->
 
         <div class="loading-overlay" id="loadingOverlay">
 
-            <div class="spinner-dots" aria-hidden="true">
-                <span></span><span></span><span></span><span></span>
-                <span></span><span></span><span></span><span></span>
-                <span></span><span></span><span></span><span></span>
-                <span></span><span></span><span></span><span></span>
+            <div class="dot-spinner">
+                <span></span><span></span><span></span>
+                <span></span><span></span><span></span>
+                <span></span><span></span><span></span>
+                <span></span><span></span><span></span>
             </div>
-            <div class="loading-text">LOADING . . .</div>
-            <div class="loading-bar"><div class="loading-progress"></div></div>
+
+            <div class="loading-text">
+                LOADING ...
+            </div>
+
+            <div class="loading-line">
+                <div class="loading-line-progress"></div>
+            </div>
 
         </div>
 
@@ -296,8 +372,6 @@ video {
     const popup = document.getElementById("popup");
     const closePopup = document.getElementById("closePopup");
     const downloadButton = document.getElementById("downloadButton");
-
-    // Tambahan loading
     const loadingOverlay = document.getElementById("loadingOverlay");
 
     const WATCH_LIMIT = 35;
@@ -310,6 +384,25 @@ video {
     let popupDismissed = false;
     let popupShown = false;
 
+    // Loading minimal 1,5 detik
+
+    const loadingStart = Date.now();
+    let loadingHidden = false;
+
+    function hideLoading() {
+
+        if (loadingHidden) return;
+
+        loadingHidden = true;
+
+        const elapsed = Date.now() - loadingStart;
+        const remaining = Math.max(0, 1500 - elapsed);
+
+        setTimeout(function() {
+            loadingOverlay.classList.add("hidden");
+        }, remaining);
+    }
+
     // Ambil nama video dari URL
 
     let filename;
@@ -321,7 +414,7 @@ video {
     } catch(e) {
         message.textContent = "Link video tidak valid.";
         player.style.display = "none";
-        loadingOverlay.classList.add("hidden");
+        hideLoading();
         return;
     }
 
@@ -331,7 +424,7 @@ video {
     if (!/^[a-zA-Z0-9_-]+\.mp4$/i.test(videoName)) {
         message.textContent = "Link video tidak valid.";
         player.style.display = "none";
-        loadingOverlay.classList.add("hidden");
+        hideLoading();
         return;
     }
 
@@ -450,13 +543,12 @@ video {
             throw new Error("URL CDN tidak valid.");
         }
 
-        // Thumbnail utama dari videos.json; fallback ke folder thumbnails.
-        const defaultThumbnail = "/thumbnails/" +
-            encodeURIComponent(videoName.replace(/\\.mp4$/i, "")) + ".jpg";
-        player.poster = selected.thumbnail || defaultThumbnail;
+        // Browser mengambil frame video secara langsung.
+        // Tidak menggunakan Canvas atau CORS tambahan.
 
         player.src = cdnUrl.href;
         player.load();
+
         message.style.display = "none";
 
         // Pulihkan posisi video
@@ -484,41 +576,29 @@ video {
     } catch(error) {
         console.error(error);
         player.style.display = "none";
-        loadingOverlay.classList.add("hidden");
+        hideLoading();
         message.textContent = error.message;
         return;
     }
 
-    // THUMBNAIL CADANGAN DARI FRAME VIDEO
-    // Berhasil hanya jika CDN mengizinkan CORS. Untuk hasil pasti,
-    // tambahkan properti "thumbnail" pada item video di videos.json.
+    // Frame pertama sudah berhasil didekode
+
     player.addEventListener("loadeddata", function() {
-        try {
-            const canvas = document.createElement("canvas");
-            canvas.width = 640;
-            canvas.height = Math.round(640 * player.videoHeight / player.videoWidth);
-            const ctx = canvas.getContext("2d");
-            ctx.drawImage(player, 0, 0, canvas.width, canvas.height);
-            player.poster = canvas.toDataURL("image/jpeg", 0.85);
-        } catch (error) {
-            console.log("Thumbnail otomatis tidak tersedia. Gunakan URL thumbnail di videos.json.", error);
-        }
+        hideLoading();
     }, { once: true });
 
-    // =====================================
-    // LOADING SELESAI KETIKA VIDEO SIAP
-    // =====================================
+    // Video sudah siap diputar
 
     player.addEventListener("canplay", function() {
+        hideLoading();
+    }, { once: true });
 
-        loadingOverlay.classList.add("hidden");
-
-    });
+    // Jika video gagal dimuat
 
     player.addEventListener("error", function() {
-
-        loadingOverlay.classList.add("hidden");
-
+        hideLoading();
+        message.style.display = "block";
+        message.textContent = "Video gagal dimuat. Periksa link CDN.";
     });
 
     // Hitung waktu menonton sebenarnya
