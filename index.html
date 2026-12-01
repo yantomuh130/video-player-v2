@@ -44,15 +44,89 @@ main {
     text-align: center;
 }
 
-video {
-    display: block;
+/* VIDEO PLAYER */
+
+.video-container {
+    position: relative;
     width: 65%;
     max-width: 426px;
+    aspect-ratio: 4 / 5;
+    margin: 0 auto;
+    background: #090909;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+video {
+    display: block;
+    width: 100%;
+    height: 100%;
     max-height: 70vh;
-    height: auto;
     margin: 0 auto;
     background: #000;
     object-fit: contain;
+}
+
+/* LOADING */
+
+.loading-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg,#080808,#171717,#080808);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #aaa;
+    z-index: 5;
+    transition: opacity .4s ease;
+}
+
+.loading-overlay.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.spinner {
+    width: 66px;
+    height: 66px;
+    border: 6px solid #333;
+    border-bottom-color: #fff;
+    border-radius: 50%;
+    animation: spin .8s linear infinite;
+    margin-bottom: 22px;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.loading-bar {
+    width: 235px;
+    max-width: 70%;
+    height: 6px;
+    background: #333;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 25px;
+}
+
+.loading-progress {
+    width: 15%;
+    height: 100%;
+    background: #fff;
+    border-radius: 10px;
+    animation: loading 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes loading {
+    from { width: 15%; }
+    to { width: 85%; }
+}
+
+.loading-text {
+    font-size: 18px;
+    color: #aaa;
 }
 
 #message {
@@ -155,7 +229,7 @@ video {
 }
 
 @media(max-width:600px) {
-    video {
+    .video-container {
         width: 100%;
     }
 }
@@ -177,15 +251,38 @@ video {
 
 <main>
 
-    <video id="player"
-        controls
-        playsinline
-        preload="metadata">
-    </video>
+    <!-- VIDEO PLAYER -->
+
+    <div class="video-container">
+
+        <video id="player"
+            controls
+            playsinline
+            preload="metadata">
+        </video>
+
+        <!-- LOADING SCREEN -->
+
+        <div class="loading-overlay" id="loadingOverlay">
+
+            <div class="spinner"></div>
+
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
+            </div>
+
+            <div class="loading-text">
+                Memuat video...
+            </div>
+
+        </div>
+
+    </div>
 
     <div id="message">Memuat video...</div>
 
     <!-- ADSTERRA BANNER 300x250 -->
+
     <div class="ad-container">
         <script>
           atOptions = {
@@ -252,6 +349,9 @@ video {
     const closePopup = document.getElementById("closePopup");
     const downloadButton = document.getElementById("downloadButton");
 
+    // Tambahan loading
+    const loadingOverlay = document.getElementById("loadingOverlay");
+
     const WATCH_LIMIT = 35;
 
     const AD_URL =
@@ -273,6 +373,7 @@ video {
     } catch(e) {
         message.textContent = "Link video tidak valid.";
         player.style.display = "none";
+        loadingOverlay.classList.add("hidden");
         return;
     }
 
@@ -282,6 +383,7 @@ video {
     if (!/^[a-zA-Z0-9_-]+\.mp4$/i.test(videoName)) {
         message.textContent = "Link video tidak valid.";
         player.style.display = "none";
+        loadingOverlay.classList.add("hidden");
         return;
     }
 
@@ -429,9 +531,110 @@ video {
     } catch(error) {
         console.error(error);
         player.style.display = "none";
+        loadingOverlay.classList.add("hidden");
         message.textContent = error.message;
         return;
     }
+
+    // =====================================
+    // THUMBNAIL OTOMATIS
+    // =====================================
+
+    player.addEventListener("loadeddata", async function() {
+
+        try {
+
+            if (
+                !player.videoWidth ||
+                !player.videoHeight ||
+                !Number.isFinite(player.duration) ||
+                player.duration <= 0
+            ) {
+                return;
+            }
+
+            const originalTime = player.currentTime;
+
+            const captureTime = Math.min(
+                1,
+                player.duration / 2
+            );
+
+            if (captureTime > 0) {
+
+                await new Promise((resolve, reject) => {
+
+                    const timeout = setTimeout(resolve, 3000);
+
+                    player.addEventListener("seeked", function() {
+                        clearTimeout(timeout);
+                        resolve();
+                    }, { once: true });
+
+                    player.currentTime = captureTime;
+
+                });
+
+            }
+
+            const canvas = document.createElement("canvas");
+
+            canvas.width = 640;
+
+            canvas.height = Math.round(
+                640 * player.videoHeight / player.videoWidth
+            );
+
+            const ctx = canvas.getContext("2d");
+
+            ctx.drawImage(
+                player,
+                0,
+                0,
+                canvas.width,
+                canvas.height
+            );
+
+            const thumbnail = canvas.toDataURL(
+                "image/jpeg",
+                0.85
+            );
+
+            player.setAttribute("poster", thumbnail);
+
+            if (
+                originalTime >= 0 &&
+                originalTime < player.duration
+            ) {
+                player.currentTime = originalTime;
+            }
+
+        } catch(error) {
+
+            console.log(
+                "Thumbnail otomatis tidak tersedia:",
+                error
+            );
+
+        }
+
+    }, { once: true });
+
+    // =====================================
+    // LOADING SELESAI KETIKA VIDEO SIAP
+    // =====================================
+
+    player.addEventListener("canplay", function() {
+
+        loadingOverlay.classList.add("hidden");
+
+    });
+
+    player.addEventListener("error", function() {
+
+        loadingOverlay.classList.add("hidden");
+
+    });
 
     // Hitung waktu menonton sebenarnya
 
