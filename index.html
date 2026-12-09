@@ -1,15 +1,15 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+
+<meta name="profiton-domain-verification" content="a8bb9fa3da62f0498893566d630dd2ccd594ce19a45cbb183056c9ea37529436" />
+
 <title>acceimg - Video</title>
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -50,7 +50,7 @@ button {
   font-size: 15px;
 }
 
-/* BANNER ATAS 320 X 50 */
+/* BANNER ATAS */
 
 .banner-top {
   width: 100%;
@@ -73,7 +73,7 @@ button {
   overflow: hidden;
 }
 
-/* VIDEO PLAYER LEBIH PENDEK */
+/* VIDEO PLAYER */
 
 .video-area {
   position: relative;
@@ -93,7 +93,7 @@ video {
   background: #000;
 }
 
-/* LOADING SCREEN */
+/* LOADING */
 
 .loading-screen {
   position: absolute;
@@ -146,9 +146,7 @@ video {
 .spinner span:nth-child(12) { transform: rotate(330deg); opacity: .23; }
 
 @keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
+  to { transform: rotate(360deg); }
 }
 
 .loading-text {
@@ -176,12 +174,8 @@ video {
 }
 
 @keyframes loadingMove {
-  0% {
-    transform: translateX(-110%);
-  }
-  100% {
-    transform: translateX(160%);
-  }
+  0% { transform: translateX(-110%); }
+  100% { transform: translateX(160%); }
 }
 
 /* PLAY BUTTON */
@@ -221,7 +215,7 @@ video {
   display: none;
 }
 
-/* BANNER BAWAH 300 X 250 */
+/* BANNER BAWAH */
 
 .banner-bottom {
   width: 100%;
@@ -275,42 +269,14 @@ video {
   font-size: 13px;
 }
 
-/* MOBILE */
-
 @media(max-width:480px) {
-
-  .container {
-    padding: 15px 12px;
-  }
-
-  .logo {
-    font-size: 29px;
-  }
-
-  .upload {
-    padding: 12px 18px;
-    font-size: 14px;
-  }
-
-  .banner-top {
-    margin-top: 16px;
-    margin-bottom: 16px;
-  }
-
-  .video-area {
-    aspect-ratio: 0.70;
-    border-radius: 14px;
-  }
-
-  .play-circle {
-    width: 76px;
-    height: 76px;
-  }
-
-  .banner-bottom {
-    margin-top: 14px;
-    margin-bottom: 16px;
-  }
+  .container { padding: 15px 12px; }
+  .logo { font-size: 29px; }
+  .upload { padding: 12px 18px; font-size: 14px; }
+  .banner-top { margin-top: 16px; margin-bottom: 16px; }
+  .video-area { aspect-ratio: 0.70; border-radius: 14px; }
+  .play-circle { width: 76px; height: 76px; }
+  .banner-bottom { margin-top: 14px; margin-bottom: 16px; }
 }
 </style>
 </head>
@@ -319,23 +285,16 @@ video {
 
 <div class="container">
 
-  <!-- HEADER -->
-
   <div class="header">
-
     <div class="logo">acceimg</div>
-
     <button class="upload" id="upload" type="button">
       Join Telegram
     </button>
-
   </div>
 
-
-  <!-- BANNER ATAS 320 X 50 -->
+  <!-- BANNER ATAS -->
 
   <div class="banner-top">
-
     <div class="banner-top-inner">
 
       <script>
@@ -348,15 +307,12 @@ video {
         };
       </script>
 
-      <script
-        data-cfasync="false"
+      <script data-cfasync="false"
         src="https://brijmohan.org/22/160542638c2efb8492b568ca85f40ec1">
       </script>
 
     </div>
-
   </div>
-
 
   <!-- VIDEO PLAYER -->
 
@@ -370,13 +326,8 @@ video {
       playsinline
       webkit-playsinline
       preload="auto">
-
       Browser tidak mendukung video.
-
     </video>
-
-
-    <!-- LOADING -->
 
     <div class="loading-screen" id="loadingScreen">
 
@@ -396,9 +347,6 @@ video {
 
     </div>
 
-
-    <!-- PLAY BUTTON -->
-
     <button
       class="play-overlay hidden"
       id="playOverlay"
@@ -413,11 +361,9 @@ video {
 
   </div>
 
-
-  <!-- BANNER BAWAH 300 X 250 -->
+  <!-- BANNER BAWAH -->
 
   <div class="banner-bottom">
-
     <div class="banner-bottom-inner">
 
       <script>
@@ -430,38 +376,26 @@ video {
         };
       </script>
 
-      <script
-        data-cfasync="false"
+      <script data-cfasync="false"
         src="https://brijmohan.org/22/d528c0b4f5c7a6d7284a03cfbe3b726e">
       </script>
 
     </div>
-
   </div>
-
-
-  <!-- STATUS -->
 
   <div class="status" id="status"></div>
 
-
-  <!-- BUTTON KOLEKSI -->
-
   <div class="buttons">
-
     <button id="collection" type="button">
       Cek koleksi lainnya
     </button>
-
   </div>
-
 
   <div class="notice">
     Enjoy Watching
   </div>
 
 </div>
-
 
 <script>
 
@@ -470,22 +404,14 @@ video {
 // ===================================
 
 const ADSTERRA = "https://asiafilm.org/4/41e44570bf911dad65744e3602e2a99f";
-
 const TELEGRAM = "https://t.me/wuikwuik";
-
 const JSON_URL = "./videos.json";
 
-
 const video = document.getElementById("video");
-
 const overlay = document.getElementById("playOverlay");
-
 const statusText = document.getElementById("status");
-
 const loadingScreen = document.getElementById("loadingScreen");
-
 const loadingText = document.getElementById("loadingText");
-
 
 const params = new URLSearchParams(location.search);
 
@@ -495,39 +421,28 @@ try {
   pathId = decodeURIComponent(pathId);
 } catch (error) {}
 
-
 const requestedId =
   params.get("id") ||
   (/\.mp4$/i.test(pathId) ? pathId : null);
-
 
 let videoLoaded = false;
 let previewSeeking = false;
 let previewFrameReady = false;
 let playbackStarted = false;
 
-
 // ===================================
 // LOADING SCREEN
 // ===================================
 
 function showLoading(message) {
-
   loadingText.textContent = message || "LOADING ...";
-
   loadingScreen.classList.remove("hide");
-
   overlay.classList.add("hidden");
-
 }
-
 
 function hideLoading() {
-
   loadingScreen.classList.add("hide");
-
 }
-
 
 // ===================================
 // THUMBNAIL VIDEO
@@ -536,7 +451,6 @@ function hideLoading() {
 function createThumbnail() {
 
   if (!videoLoaded) return;
-
   if (!Number.isFinite(video.duration)) return;
 
   previewSeeking = true;
@@ -544,23 +458,14 @@ function createThumbnail() {
   const previewTime = Math.min(1.5, video.duration / 2);
 
   try {
-
     video.currentTime = previewTime;
-
   } catch (error) {
-
     previewSeeking = false;
-
     hideLoading();
-
     overlay.classList.remove("hidden");
-
     console.warn(error);
-
   }
-
 }
-
 
 // ===================================
 // LOAD VIDEO JSON
@@ -601,35 +506,27 @@ async function loadVideo() {
     }
 
     video.src = cdn.href;
-
     video.load();
 
   } catch (error) {
 
     loadingText.textContent = "Video gagal dimuat";
-
     statusText.textContent =
       "Gagal memuat video: " + error.message;
 
     console.error(error);
 
   }
-
 }
-
 
 // ===================================
 // METADATA SIAP
 // ===================================
 
 video.addEventListener("loadedmetadata", function() {
-
   videoLoaded = true;
-
   createThumbnail();
-
 });
-
 
 // ===================================
 // THUMBNAIL SELESAI
@@ -640,17 +537,13 @@ video.addEventListener("seeked", function() {
   if (!previewSeeking) return;
 
   previewSeeking = false;
-
   previewFrameReady = true;
 
   hideLoading();
-
   overlay.classList.remove("hidden");
-
   statusText.textContent = "";
 
 });
-
 
 // ===================================
 // VIDEO SIAP DIPUTAR
@@ -666,7 +559,6 @@ video.addEventListener("canplay", function() {
 
 });
 
-
 // ===================================
 // WAITING
 // ===================================
@@ -679,7 +571,6 @@ video.addEventListener("waiting", function() {
 
 });
 
-
 // ===================================
 // PLAYING
 // ===================================
@@ -687,17 +578,13 @@ video.addEventListener("waiting", function() {
 video.addEventListener("playing", function() {
 
   hideLoading();
-
   overlay.classList.add("hidden");
-
   statusText.textContent = "";
 
 });
 
-
 // ===================================
 // PLAY VIDEO NORMAL
-// TANPA REDIRECT
 // ===================================
 
 async function startPlayback() {
@@ -709,11 +596,8 @@ async function startPlayback() {
   try {
 
     if (previewFrameReady && !playbackStarted) {
-
       previewFrameReady = false;
-
       video.currentTime = 0;
-
     }
 
     await video.play();
@@ -721,15 +605,12 @@ async function startPlayback() {
     playbackStarted = true;
 
     hideLoading();
-
     overlay.classList.add("hidden");
-
     statusText.textContent = "";
 
   } catch (error) {
 
     hideLoading();
-
     overlay.classList.remove("hidden");
 
     statusText.textContent =
@@ -741,22 +622,16 @@ async function startPlayback() {
 
 }
 
-
 overlay.addEventListener("click", startPlayback);
-
 
 // ===================================
 // EVENT PLAY
 // ===================================
 
 video.addEventListener("play", function() {
-
   playbackStarted = true;
-
   overlay.classList.add("hidden");
-
 });
-
 
 // ===================================
 // EVENT PAUSE
@@ -770,17 +645,13 @@ video.addEventListener("pause", function() {
 
 });
 
-
 // ===================================
 // VIDEO SELESAI
 // ===================================
 
 video.addEventListener("ended", function() {
-
   overlay.classList.remove("hidden");
-
 });
-
 
 // ===================================
 // VIDEO ERROR
@@ -795,39 +666,29 @@ video.addEventListener("error", function() {
 
 });
 
-
 // ===================================
 // JOIN TELEGRAM
 // ===================================
 
 document.getElementById("upload").addEventListener("click", function() {
-
   location.assign(TELEGRAM);
-
 });
-
 
 // ===================================
 // CEK KOLEKSI LAINNYA
 // ===================================
 
 document.getElementById("collection").addEventListener("click", function() {
-
   location.assign(ADSTERRA);
-
 });
-
 
 // ===================================
 // NONAKTIFKAN KLIK KANAN
 // ===================================
 
 video.addEventListener("contextmenu", function(event) {
-
   event.preventDefault();
-
 });
-
 
 // ===================================
 // MULAI
